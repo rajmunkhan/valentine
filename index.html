@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+       margin: 0;
+  height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #ff4d6d,
+    #ff758f,
+    #ffd166,
+    #ff9a9e
+  );
+
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .slider {
+        position: relative;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  height: 60px;
+  margin: 18px 0;
+  overflow: hidden;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.15),
+    inset 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .slider span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 70px; /* space for thumb */
+  font-weight: bold;
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+    .thumb {
+      position: absolute;
+        height: 60px;
+        width: 60px;
+        background: linear-gradient(135deg, #fff, #ffe3e9);
+        border-radius: 50%;
+        left: 0;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.4rem;
+        cursor: grab;
+        color: #ff4d6d;
+        box-shadow:
+            0 5px 15px rgba(0,0,0,0.2),
+            0 0 15px rgba(255,77,109,0.6);
+        transition: transform 0.2s ease;
+  }
+
+  .thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+    .slider.success {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    #celebration {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+  overflow: hidden;
+}
+
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #ff4d6d;
+  padding: 30px 25px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 1001;
+  width: 85%;
+  max-width: 320px;
+  animation: pop 0.4s ease;
+  box-shadow:
+    0 0 30px rgba(255,77,109,0.8),
+    0 0 60px rgba(255,209,102,0.6);
+}
+
+.popup h2 {
+  margin: 0 0 10px;
+}
+
+.popup button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hearts span {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CONFETTI */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  background: red;
+  top: -20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+.text-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.no-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.yes-text {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.yes-main {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.yes-alt {
+  opacity: 0;
+  transform: translateY(10px);
+  font-size: 0.9rem;
+}
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 20px rgba(255,77,109,0.6);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="subtitle">
+    Swipe to decide <br>
+    Swipe right → Yes <br>
+    Swipe left → Still Yes 😏 <br>
+    <em>Fake illusion of choice</em>
+  </div>
+
+  <!-- YES -->
+   <div class="slider" data-type="yes">
+  <span class="text-wrapper">
+    <span class="text yes-main">Yes</span>
+    <span class="text yes-alt">you have good taste though 😌</span>
+  </span>
+  <div class="thumb">👉</div>
+</div>
+
+  <!-- NO -->
+  <div class="slider" data-type="no">
+    <span class="text-wrapper">
+  <span class="text no-text">No</span>
+  <span class="text yes-text">Yes Of course</span>
+</span>
+    <div class="thumb">👉</div>
+  </div>
+</div>
+<!-- CONFETTI POPUP -->
+<div id="celebration" style="display:none;">
+  <div class="popup">
+    <h2>YAYYYY 💖🎉</h2>
+    <p>You’re officially my Valentine 😘</p>
+    <button onclick="closeCelebration()">Replay 💕</button>
+  </div>
+</div>
+<div class="hearts"></div>
+<script>
+  document.querySelectorAll(".slider").forEach(slider => {
+    const thumb = slider.querySelector(".thumb");
+    const text = slider.querySelector("span");
+    const maxSlide = slider.offsetWidth - thumb.offsetWidth;
+
+    let dragging = false;
+    let startX = 0;
+    let currentX = 0;
+
+    const startDrag = (clientX) => {
+      dragging = true;
+      startX = clientX - currentX;
+      thumb.style.transition = "none";
+    };
+
+    const onDrag = (clientX) => {
+      if (!dragging) return;
+
+      currentX = clientX - startX;
+      currentX = Math.max(0, Math.min(currentX, maxSlide));
+      thumb.style.left = currentX + "px";
+
+      const progress = currentX / maxSlide;
+
+    if (slider.dataset.type === "no") {
+  const noText = slider.querySelector(".no-text");
+  const yesText = slider.querySelector(".yes-text");
+
+  const fadeStart = 0.3;
+  const fadeEnd = 0.7;
+
+  if (progress <= fadeStart) {
+    noText.style.opacity = 1;
+    noText.style.transform = "translateY(0)";
+    yesText.style.opacity = 0;
+    yesText.style.transform = "translateY(10px)";
+  } 
+  else if (progress >= fadeEnd) {
+    noText.style.opacity = 0;
+    noText.style.transform = "translateY(-10px)";
+    yesText.style.opacity = 1;
+    yesText.style.transform = "translateY(0)";
+  } 
+  else {
+    // Smooth interpolation
+    const t = (progress - fadeStart) / (fadeEnd - fadeStart);
+
+    noText.style.opacity = 1 - t;
+    noText.style.transform = `translateY(${-10 * t}px)`;
+
+    yesText.style.opacity = t;
+    yesText.style.transform = `translateY(${10 - 10 * t}px)`;
+  }
+
+}
+
+if (slider.dataset.type === "yes") {
+  const mainText = slider.querySelector(".yes-main");
+  const altText = slider.querySelector(".yes-alt");
+
+  const fadeStart = 0.25;
+  const fadeEnd = 0.65;
+
+  if (progress <= fadeStart) {
+    mainText.style.opacity = 1;
+    mainText.style.transform = "translateY(0)";
+    altText.style.opacity = 0;
+    altText.style.transform = "translateY(10px)";
+  } 
+  else if (progress >= fadeEnd) {
+    mainText.style.opacity = 0;
+    mainText.style.transform = "translateY(-10px)";
+    altText.style.opacity = 1;
+    altText.style.transform = "translateY(0)";
+  } 
+  else {
+    const t = (progress - fadeStart) / (fadeEnd - fadeStart);
+
+    mainText.style.opacity = 1 - t;
+    mainText.style.transform = `translateY(${-10 * t}px)`;
+
+    altText.style.opacity = t;
+    altText.style.transform = `translateY(${10 - 10 * t}px)`;
+  }
+}
+    };
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      thumb.style.transition = "left 0.3s ease";
+
+      if (currentX > maxSlide * 0.8) {
+        // SUCCESS
+        thumb.style.left = maxSlide + "px";
+        slider.classList.add("success");
+
+        if (slider.dataset.type === "yes") {
+        const mainText = slider.querySelector(".yes-main");
+        const altText = slider.querySelector(".yes-alt");
+
+        mainText.style.opacity = 0;
+        mainText.style.transform = "translateY(-10px)";
+
+        altText.style.opacity = 1;
+        altText.style.transform = "translateY(0)";
+        }
+
+        if (slider.dataset.type === "no") {
+        const noText = slider.querySelector(".no-text");
+        const yesText = slider.querySelector(".yes-text");
+
+        noText.style.opacity = 0;
+        noText.style.transform = "translateY(-10px)";
+
+        yesText.style.opacity = 1;
+        yesText.style.transform = "translateY(0)";
+        }
+
+        setTimeout(() => {
+          showCelebration();
+        }, 400);
+      } else {
+        // RESET
+        currentX = 0;
+        thumb.style.left = "0px";
+        // reset YES text
+        if (slider.dataset.type === "yes") {
+        const mainText = slider.querySelector(".yes-main");
+        const altText = slider.querySelector(".yes-alt");
+
+        mainText.style.opacity = 1;
+        mainText.style.transform = "translateY(0)";
+
+        altText.style.opacity = 0;
+        altText.style.transform = "translateY(10px)";
+        }
+
+        // reset NO text
+        if (slider.dataset.type === "no") {
+        const noText = slider.querySelector(".no-text");
+        const yesText = slider.querySelector(".yes-text");
+
+        noText.style.opacity = 1;
+        noText.style.transform = "translateY(0)";
+
+        yesText.style.opacity = 0;
+        yesText.style.transform = "translateY(10px)";
+        }
+      }
+    };
+
+    // Mouse
+    thumb.addEventListener("mousedown", e => startDrag(e.clientX));
+    document.addEventListener("mousemove", e => onDrag(e.clientX));
+    document.addEventListener("mouseup", endDrag);
+
+    // Touch
+    thumb.addEventListener("touchstart", e => startDrag(e.touches[0].clientX));
+    document.addEventListener("touchmove", e => onDrag(e.touches[0].clientX));
+    document.addEventListener("touchend", endDrag);
+  });
+
+  let confettiInterval;
+
+  function showCelebration() {
+    const container = document.getElementById("celebration");
+    container.style.display = "block";
+
+    confettiInterval = setInterval(() => {
+      for (let i = 0; i < 20; i++) {
+        createConfetti(container);
+      }
+    }, 300);
+  }
+
+  function closeCelebration() {
+    const container = document.getElementById("celebration");
+    container.style.display = "none";
+    container.querySelectorAll(".confetti").forEach(c => c.remove());
+    clearInterval(confettiInterval);
+    location.reload(); // optional reset
+  }
+
+  function createConfetti(container) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+
+    const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4d96ff", "#c77dff"];
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+    container.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 4000);
+  }
+  const heartsContainer = document.querySelector(".hearts");
+
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.textContent = ["💖","💘","💕","💓","💗"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 500);
+</script>
+
+</body>
+</html>
